@@ -1,0 +1,31 @@
+{
+  "documento": {
+    "numero": "000000001",
+    "serie": "001",
+    "dataEmissao": "2026-01-01T10:00:00-03:00",
+    "chaveAcesso": "00000000000000000000000000000000000000000000"
+  },
+  "emitente": {
+    "razaoSocial": "Empresa Exemplo",
+    "cnpj": "00000000000000"
+  },
+  "destinatario": {
+    "nome": "Cliente Exemplo"
+  },
+  "itens": [
+    {
+      "codigo": "001",
+      "descricao": "Item de exemplo",
+      "quantidade": "1,000",
+      "unidade": "UN",
+      "valorUnitario": "0,00",
+      "valorTotal": "0,00"
+    }
+  ],
+  "totais": {
+    "documento": "0,00"
+  },
+  "adicionais": {
+    "informacoes": "Documento de demonstração; valores fictícios."
+  }
+}
