@@ -1,0 +1,302 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT-e 57 · modelos fiscais</title><style>:root{
+    --borda:#111;
+    --cinza:#f3f4f6;
+    --cinza2:#e5e7eb;
+    --azul:#2563eb;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#e5e7eb;
+    color:#111;
+  }
+  .topbar{
+    background:#111827;
+    color:#fff;
+    padding:14px 18px;
+    position:sticky;
+    top:0;
+    z-index:10;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .topbar h1{
+    font-size:18px;
+    margin:0 0 10px;
+  }
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+  }
+  .controls label{font-size:13px;font-weight:bold}
+  select,button{
+    font:inherit;
+    padding:8px 10px;
+    border-radius:6px;
+    border:1px solid #374151;
+  }
+  select{min-width:330px;background:#fff}
+  button{
+    background:#2563eb;
+    color:#fff;
+    border-color:#2563eb;
+    cursor:pointer;
+  }
+  button.secondary{background:#fff;color:#111;border-color:#9ca3af}
+  .hint{
+    margin:10px 0 0;
+    font-size:12px;
+    color:#d1d5db;
+  }
+  #preview{
+    padding:24px 12px 48px;
+    display:flex;
+    justify-content:center;
+  }
+  .model{display:none}
+  .model.active{display:block}
+  .sheet{
+    width:210mm;
+    min-height:297mm;
+    background:#fff;
+    margin:0 auto 28px;
+    padding:8mm;
+    border:1px solid #111;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+    font-size:9px;
+    line-height:1.25;
+  }
+  .sheet.landscape{
+    width:297mm;
+    min-height:210mm;
+  }
+  .sheet.nfce{
+    width:80mm;
+    min-height:auto;
+    padding:5mm;
+  }
+  .doc-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid #111;
+    padding-bottom:4px;
+    margin-bottom:6px;
+    font-weight:bold;
+  }
+  .doc-title .badge{
+    background:#111;
+    color:#fff;
+    padding:2px 6px;
+    border-radius:3px;
+    font-size:9px;
+  }
+  .box{
+    border:1px solid var(--borda);
+    padding:4px;
+    margin-top:4px;
+  }
+  .row{
+    display:flex;
+    gap:4px;
+    margin-top:4px;
+  }
+  .row:first-child{margin-top:0}
+  .cell{
+    border:1px solid var(--borda);
+    padding:3px;
+    min-height:18px;
+    flex:1;
+  }
+  .cell.no-border{border:0;padding:0}
+  .label{
+    font-size:6.8px;
+    font-weight:bold;
+    text-transform:uppercase;
+    color:#333;
+    display:block;
+  }
+  .value{font-size:10px;font-weight:bold}
+  .small{font-size:7px}
+  .tiny{font-size:6px}
+  .barcode{
+    height:32px;
+    border:1px solid #000;
+    background:repeating-linear-gradient(
+      90deg,
+      #000 0 2px,
+      #fff 2px 4px,
+      #000 4px 5px,
+      #fff 5px 8px
+    );
+  }
+  .qr{
+    width:70px;
+    height:70px;
+    margin:0 auto;
+    border:1px solid #000;
+    background:
+      linear-gradient(90deg,#000 25%,#fff 25% 50%,#000 50% 75%,#fff 75%),
+      linear-gradient(#000 25%,#fff 25% 50%,#000 50% 75%,#fff 75%);
+    background-size:14px 14px;
+  }
+  .table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:6.7px;
+    margin-top:3px;
+  }
+  .table th,.table td{
+    border:1px solid #111;
+    padding:2px;
+    vertical-align:top;
+  }
+  .table th{
+    background:var(--cinza);
+    font-size:6px;
+    text-transform:uppercase;
+    text-align:left;
+  }
+  .totais{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:3px;
+    margin-top:3px;
+  }
+  .totais.quatro{grid-template-columns:repeat(4,1fr)}
+  .totais .cell{min-height:28px}
+  .facultativo{
+    color:var(--azul);
+    border:1px dashed var(--azul) !important;
+  }
+  .center{text-align:center}
+  .right{text-align:right}
+  .strong{font-weight:bold}
+  .muted{color:#555}
+  .cupom{
+    font-family:"Courier New", monospace;
+    font-size:9px;
+  }
+  .cupom hr{border:0;border-top:1px dashed #000;margin:4px 0}
+  .cupom .linha{display:flex;justify-content:space-between}
+  .watermark{
+    position:relative;
+  }
+  .watermark::after{
+    content:"EXEMPLO";
+    position:absolute;
+    right:8mm;
+    bottom:8mm;
+    font-size:34px;
+    color:rgba(0,0,0,.06);
+    font-weight:bold;
+    transform:rotate(-18deg);
+    pointer-events:none;
+  }
+  @media print{
+    body{background:#fff}
+    .topbar,.hint{display:none !important}
+    #preview{padding:0}
+    .model{display:none !important}
+    .model.active{display:block !important}
+    .sheet{
+      box-shadow:none;
+      border:0;
+      margin:0 auto;
+      width:auto;
+      min-height:auto;
+    }
+    .sheet.landscape{width:auto}
+    .sheet.nfce{width:80mm}
+    .watermark::after{display:none}
+  }
+
+/* Tema colorido inspirado na referência visual enviada; conteúdo e dados permanecem os protótipos do repositório. */
+:root{--borda:#9db5c8;--cinza:#e8f2fa;--cinza2:#d4e5f2;--azul:#147d4b}
+body{background:#edf2f7;color:#18324b}
+.topbar,.sitebar{background:#153b5b;color:#fff}
+.doc-title{border-color:#20a85a;color:#164a68}
+.doc-title .badge{background:#20a85a;color:#fff}
+.sheet{border-color:#aac2d4}
+.box,.cell{border-color:#b9cbd8}
+.table th{background:#dcecf7;color:#204d70}
+.table tbody tr:nth-child(odd) td{background:#f1f8fd}
+.table tbody tr:nth-child(even) td{background:#fff}
+.row .cell:nth-child(3n+1){background-color:#eef7ff}
+.totais .cell{background:#fff8e1;border-color:#e6d6a5}
+.totais .cell:last-child{background:#e5f5eb;border-color:#a8d3b6}
+.sheet .label{color:#46637b}
+.sheet .value{color:#173b5a}
+.cupom hr{border-color:#3a6d8e}
+.barcode{border-color:#173b5a}
+.qr{border-color:#173b5a}
+.facultativo{color:#116b45;border-color:#20a85a!important;background:#effaf3}
+.watermark::after{color:rgba(24,74,104,.07)}
+@media print{body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet,.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><style id="pageStyle">@page{size:A4 portrait;margin:6mm;}body{background:#e5e7eb}.sitebar{position:sticky;top:0;z-index:20;background:#111827;color:white;padding:10px 16px;display:flex;gap:16px;align-items:center;font:14px Arial,sans-serif}.sitebar a{color:white}.sitebar button{margin-left:auto}.model{display:block!important}.sheet{margin:18px auto 40px}@media print{.sitebar{display:none!important}.model{display:block!important}}</style><style>.mode-link{color:white;margin-left:auto;text-decoration:none;font-weight:700}.sitebar button{margin-left:0}@media(max-width:600px){.sitebar{flex-wrap:wrap}.mode-link{margin-left:0}}</style></head><body><nav class="sitebar"><a href="../">← Catálogo</a><a href="../" class="mode-link">Preto e branco</a><strong>CT-e 57</strong><button type="button" onclick="window.print()">Imprimir / salvar PDF</button></nav><main id="preview"><section class="model active" id="dacte57" data-name="DACTE 57 — CT-e (Conhecimento de Transporte Eletrônico)">
+    <div class="sheet watermark">
+      <div class="doc-title">
+        <span>DACTE 57 — CT-e — MODELO 57</span>
+        <span class="badge">TRANSPORTE</span>
+      </div>
+
+      <div class="row">
+        <div class="cell" style="flex:2">
+          <div class="label">Emitente</div>
+          <div class="value">TRANSPORTADORA EXEMPLO LTDA</div>
+          <div class="small">Rua Transporte, 10 — Cidade/PR — CNPJ 22.222.222/0001-22</div>
+        </div>
+        <div class="cell" style="flex:1;text-align:center">
+          <div class="label">DACTE</div>
+          <div class="small">Documento Auxiliar do Conhecimento de Transporte Eletrônico</div>
+          <div class="value">Nº 000.000.001 — Série 001</div>
+        </div>
+        <div class="cell" style="flex:1.4">
+          <div class="barcode"></div>
+          <div class="label">Chave de acesso</div>
+          <div class="tiny">0000 0000 0000 0000 0000 1000 0000 0000 0000 2000</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label">Remetente</div>
+        <div class="small">Empresa Remetente Exemplo — CNPJ 33.333.333/0001-33 — Cidade/PR</div>
+      </div>
+      <div class="box">
+        <div class="label">Destinatário</div>
+        <div class="small">Empresa Destinatária Exemplo — CNPJ 44.444.444/0001-44 — Cidade/SP</div>
+      </div>
+
+      <div class="row">
+        <div class="cell"><span class="label">Município de origem</span><span class="small">Cidade / PR</span></div>
+        <div class="cell"><span class="label">Município de destino</span><span class="small">Cidade / SP</span></div>
+        <div class="cell"><span class="label">Data de emissão</span><span class="small">00/00/0000</span></div>
+      </div>
+
+      <div class="box">
+        <div class="label">Documentos fiscais vinculados</div>
+        <table class="table">
+          <thead><tr><th>Tipo</th><th>Chave de acesso</th><th>Valor</th></tr></thead>
+          <tbody><tr><td>NF-e</td><td>0000 0000 0000 0000 0000 1000 0000 0000 0000 2000</td><td>0,00</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="box">
+        <div class="label">Valores do transporte</div>
+        <div class="totais">
+          <div class="cell"><span class="label">Valor total da prestação</span><span class="value">0,00</span></div>
+          <div class="cell"><span class="label">Valor do ICMS</span><span class="value">0,00</span></div>
+          <div class="cell"><span class="label">Base de cálculo do ICMS</span><span class="value">0,00</span></div>
+          <div class="cell"><span class="label">Valor do frete</span><span class="value">0,00</span></div>
+          <div class="cell"><span class="label">Valor a receber</span><span class="value">0,00</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="cell" style="flex:2"><div class="label">Dados adicionais</div><div class="small">Documento emitido a título de exemplo.</div></div>
+        <div class="cell" style="flex:1;text-align:center"><div class="label">QR Code</div><div class="qr"></div></div>
+      </div>
+    </div>
+  </section></main><script>/* Contrato de integração: substitua {{caminho.da.tag}} após mapear o XML para config/exemplos/dacte57.json. Valores inseridos devem receber escape HTML. */</script></body></html>
