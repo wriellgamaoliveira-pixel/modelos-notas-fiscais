@@ -1,6 +1,6 @@
 # Modelos de impressão fiscal
 
-Catálogo público de protótipos HTML baseado no arquivo de referência **modelos_notas_fiscais_impressao.html**. Cada tipo de documento tem uma pasta e um `index.html` próprio para permitir personalização sem afetar os demais.
+Catálogo público de protótipos HTML baseado no arquivo de referência **modelos_notas_fiscais_impressao.html**. Cada tipo de documento tem uma pasta e um `index.html` em preto e branco, além de uma variante colorida em `colorido/index.html`.
 
 ## Catálogo online
 
@@ -20,6 +20,8 @@ Acesse o site publicado pelo GitHub Pages (após a ativação nas configuraçõe
 | NF3e 66 | [Abrir](./modelos/nf3e66/) |
 | NFCom 62 | [Abrir](./modelos/nfcom62/) |
 | CF-e SAT 59 | [Abrir](./modelos/cfe59/) |
+
+Acesse a versão colorida pelo botão na página de cada modelo ou pelo caminho `modelos/<id>/colorido/`.
 
 ## Integração
 
