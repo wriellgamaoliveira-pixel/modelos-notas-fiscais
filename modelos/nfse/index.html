@@ -1,0 +1,535 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFS-e · DANFSe nacional · modelos fiscais</title><style>:root{
+    --borda:#111;
+    --cinza:#f3f4f6;
+    --cinza2:#e5e7eb;
+    --azul:#2563eb;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#e5e7eb;
+    color:#111;
+  }
+  .topbar{
+    background:#111827;
+    color:#fff;
+    padding:14px 18px;
+    position:sticky;
+    top:0;
+    z-index:10;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .topbar h1{
+    font-size:18px;
+    margin:0 0 10px;
+  }
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+  }
+  .controls label{font-size:13px;font-weight:bold}
+  select,button{
+    font:inherit;
+    padding:8px 10px;
+    border-radius:6px;
+    border:1px solid #374151;
+  }
+  select{min-width:330px;background:#fff}
+  button{
+    background:#2563eb;
+    color:#fff;
+    border-color:#2563eb;
+    cursor:pointer;
+  }
+  button.secondary{background:#fff;color:#111;border-color:#9ca3af}
+  .hint{
+    margin:10px 0 0;
+    font-size:12px;
+    color:#d1d5db;
+  }
+  #preview{
+    padding:24px 12px 48px;
+    display:flex;
+    justify-content:center;
+  }
+  .model{display:none}
+  .model.active{display:block}
+  .sheet{
+    width:210mm;
+    min-height:297mm;
+    background:#fff;
+    margin:0 auto 28px;
+    padding:8mm;
+    border:1px solid #111;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+    font-size:9px;
+    line-height:1.25;
+  }
+  .sheet.landscape{
+    width:297mm;
+    min-height:210mm;
+  }
+  .sheet.nfce{
+    width:80mm;
+    min-height:auto;
+    padding:5mm;
+  }
+  .doc-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid #111;
+    padding-bottom:4px;
+    margin-bottom:6px;
+    font-weight:bold;
+  }
+  .doc-title .badge{
+    background:#111;
+    color:#fff;
+    padding:2px 6px;
+    border-radius:3px;
+    font-size:9px;
+  }
+  .box{
+    border:1px solid var(--borda);
+    padding:4px;
+    margin-top:4px;
+  }
+  .row{
+    display:flex;
+    gap:4px;
+    margin-top:4px;
+  }
+  .row:first-child{margin-top:0}
+  .cell{
+    border:1px solid var(--borda);
+    padding:3px;
+    min-height:18px;
+    flex:1;
+  }
+  .cell.no-border{border:0;padding:0}
+  .label{
+    font-size:6.8px;
+    font-weight:bold;
+    text-transform:uppercase;
+    color:#333;
+    display:block;
+  }
+  .value{font-size:10px;font-weight:bold}
+  .small{font-size:7px}
+  .tiny{font-size:6px}
+  .barcode{
+    height:32px;
+    border:1px solid #000;
+    background:repeating-linear-gradient(
+      90deg,
+      #000 0 2px,
+      #fff 2px 4px,
+      #000 4px 5px,
+      #fff 5px 8px
+    );
+  }
+  .qr{
+    width:70px;
+    height:70px;
+    margin:0 auto;
+    border:1px solid #000;
+    background:
+      linear-gradient(90deg,#000 25%,#fff 25% 50%,#000 50% 75%,#fff 75%),
+      linear-gradient(#000 25%,#fff 25% 50%,#000 50% 75%,#fff 75%);
+    background-size:14px 14px;
+  }
+  .table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:6.7px;
+    margin-top:3px;
+  }
+  .table th,.table td{
+    border:1px solid #111;
+    padding:2px;
+    vertical-align:top;
+  }
+  .table th{
+    background:var(--cinza);
+    font-size:6px;
+    text-transform:uppercase;
+    text-align:left;
+  }
+  .totais{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:3px;
+    margin-top:3px;
+  }
+  .totais.quatro{grid-template-columns:repeat(4,1fr)}
+  .totais .cell{min-height:28px}
+  .facultativo{
+    color:var(--azul);
+    border:1px dashed var(--azul) !important;
+  }
+  .center{text-align:center}
+  .right{text-align:right}
+  .strong{font-weight:bold}
+  .muted{color:#555}
+  .cupom{
+    font-family:"Courier New", monospace;
+    font-size:9px;
+  }
+  .cupom hr{border:0;border-top:1px dashed #000;margin:4px 0}
+  .cupom .linha{display:flex;justify-content:space-between}
+  .watermark{
+    position:relative;
+  }
+  .watermark::after{
+    content:"EXEMPLO";
+    position:absolute;
+    right:8mm;
+    bottom:8mm;
+    font-size:34px;
+    color:rgba(0,0,0,.06);
+    font-weight:bold;
+    transform:rotate(-18deg);
+    pointer-events:none;
+  }
+  @media print{
+    body{background:#fff}
+    .topbar,.hint{display:none !important}
+    #preview{padding:0}
+    .model{display:none !important}
+    .model.active{display:block !important}
+    .sheet{
+      box-shadow:none;
+      border:0;
+      margin:0 auto;
+      width:auto;
+      min-height:auto;
+    }
+    .sheet.landscape{width:auto}
+    .sheet.nfce{width:80mm}
+    .watermark::after{display:none}
+  }
+</style><style id="pageStyle">@page{size:A4 portrait;margin:6mm;}body{background:#e5e7eb}.sitebar{position:sticky;top:0;z-index:20;background:#111827;color:white;padding:10px 16px;display:flex;gap:16px;align-items:center;font:14px Arial,sans-serif}.sitebar a{color:white}.sitebar button{margin-left:auto}.model{display:block!important}.sheet{margin:18px auto 40px}@media print{.sitebar{display:none!important}.model{display:block!important}}</style></head><body><nav class="sitebar"><a href="../../">← Catálogo</a><strong>NFS-e · DANFSe nacional</strong><button type="button" onclick="window.print()">Imprimir / salvar PDF</button></nav><main id="preview"><section class="model active" id="nfse" data-name="NFS-e — DANFSe v2.0 Padrão Nacional (sua nota de exemplo)">
+    <div class="sheet watermark">
+      <!-- Cabeçalho padrão nacional DANFSe v2.0 (baseado no seu PDF real) -->
+      <div class="row" style="align-items:center;border-bottom:2px solid #111;padding-bottom:4px;margin-bottom:4px">
+        <div class="cell no-border" style="flex:1.2">
+          <div class="strong" style="font-size:14px;color:#0d6e3f">NFS<span style="color:#1d4ed8">e</span></div>
+          <div class="tiny">Nota Fiscal de Serviço eletrônica</div>
+        </div>
+        <div class="cell no-border" style="flex:2;text-align:center">
+          <div class="strong" style="font-size:12px">DANFSe v2.0</div>
+          <div class="small">Documento Auxiliar da NFS-e</div>
+        </div>
+        <div class="cell no-border" style="flex:1.3;text-align:right">
+          <div class="tiny">Ambiente Gerador: 2</div>
+          <div class="tiny">Tipo de Ambiente: 1</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="cell" style="flex:2.2">
+          <div class="label">Chave de acesso da NFS-e</div>
+          <div class="tiny" style="word-break:break-all;font-weight:bold">
+            17161092267772069000104000000000002626120029437834
+          </div>
+        </div>
+        <div class="cell">
+          <div class="label">Número da NFS-e</div>
+          <div class="value">26</div>
+        </div>
+        <div class="cell">
+          <div class="label">Competência</div>
+          <div class="small">04/12/2025</div>
+        </div>
+        <div class="cell">
+          <div class="label">Data e hora da emissão</div>
+          <div class="small">04/12/2025 14:14:44</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="cell">
+          <div class="label">Número da DPS</div>
+          <div class="small">98</div>
+        </div>
+        <div class="cell">
+          <div class="label">Série da DPS</div>
+          <div class="small">70000</div>
+        </div>
+        <div class="cell">
+          <div class="label">Data e hora da emissão da DPS</div>
+          <div class="small">04/12/2025 14:14:44</div>
+        </div>
+        <div class="cell">
+          <div class="label">Emitente da NFS-e</div>
+          <div class="small">Prestador</div>
+        </div>
+        <div class="cell">
+          <div class="label">Situação da NFS-e</div>
+          <div class="small">NFS-e MEI</div>
+        </div>
+        <div class="cell">
+          <div class="label">Finalidade</div>
+          <div class="small">—</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label">Prestador / Fornecedor</div>
+        <div class="row">
+          <div class="cell" style="flex:2">
+            <div class="label">Nome / Nome empresarial</div>
+            <div class="small">67.772.069 WRIELL GAMA OLIVEIRA</div>
+          </div>
+          <div class="cell">
+            <div class="label">CNPJ / CPF / NIF</div>
+            <div class="small">67.772.069/0001-04</div>
+          </div>
+          <div class="cell">
+            <div class="label">Indicador Municipal (Inscrição)</div>
+            <div class="small">—</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="cell" style="flex:2">
+            <div class="label">Endereço</div>
+            <div class="small">AVENIDA PARA, 707, OESTE</div>
+          </div>
+          <div class="cell">
+            <div class="label">Município / Sigla UF</div>
+            <div class="small">Paraíso do Tocantins / TO</div>
+          </div>
+          <div class="cell">
+            <div class="label">Telefone</div>
+            <div class="small">(63) 9203-8278</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="cell">
+            <div class="label">Código IBGE / CEP</div>
+            <div class="small">17.16100 / 77.545-208</div>
+          </div>
+          <div class="cell">
+            <div class="label">E-mail</div>
+            <div class="small">WRIELL@HOTMAIL.COM</div>
+          </div>
+          <div class="cell">
+            <div class="label">Simples Nacional na data de competência</div>
+            <div class="small">Optante — Microempreendedor Individual</div>
+          </div>
+          <div class="cell">
+            <div class="label">Regime de Apuração Tributária pelo SN</div>
+            <div class="small">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label">Tomador / Adquirente</div>
+        <div class="row">
+          <div class="cell" style="flex:2">
+            <div class="label">Nome / Nome empresarial</div>
+            <div class="small">ANJO BRANCO TRANSPORTES LTDA</div>
+          </div>
+          <div class="cell">
+            <div class="label">CNPJ / CPF / NIF</div>
+            <div class="small">08.407.478/0001-25</div>
+          </div>
+          <div class="cell">
+            <div class="label">Indicador Municipal (Inscrição)</div>
+            <div class="small">—</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="cell" style="flex:2">
+            <div class="label">Endereço</div>
+            <div class="small">
+              BR 153 KM 496, S/N, QUADRA 154 A LOTE 02 CXPST 01,<br>
+              ÁREA RURAL DE PARAÍSO DO TOCANTINS
+            </div>
+          </div>
+          <div class="cell">
+            <div class="label">Município / Sigla UF</div>
+            <div class="small">Paraíso do Tocantins / TO</div>
+          </div>
+          <div class="cell">
+            <div class="label">Código IBGE / CEP</div>
+            <div class="small">17.16100 / 77.545-899</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="cell">
+            <div class="label">Telefone</div>
+            <div class="small">—</div>
+          </div>
+          <div class="cell">
+            <div class="label">E-mail</div>
+            <div class="small">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label">Intermediário da operação — não identificado na NFS-e</div>
+        <div class="small muted">—</div>
+      </div>
+
+      <div class="box">
+        <div class="label">Serviço prestado</div>
+        <div class="row">
+          <div class="cell">
+            <div class="label">Código de Tributação Nacional/Municipal</div>
+            <div class="small">99.01.01 / —</div>
+          </div>
+          <div class="cell">
+            <div class="label">Código da NBS</div>
+            <div class="small">1.1507.20.00</div>
+          </div>
+          <div class="cell">
+            <div class="label">Local da Prestação / Sigla UF / País</div>
+            <div class="small">Paraíso do Tocantins / TO / —</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="cell" style="flex:3">
+            <div class="label">Descrição do Serviço</div>
+            <div class="small">
+              Adiantamento de adicional anual 50% do valor base de 4.042,43 “PIX — CNPJ”
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label">Tributação municipal (ISSQN) — OPERAÇÃO NÃO SUJEITA AO ISSQN</div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Base de cálculo</th>
+              <th>Alíquota</th>
+              <th>Valor do ISSQN</th>
+              <th>Retenção</th>
+              <th>Valor líquido</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box">
+        <div class="label">Tributação federal (exceto CBS)</div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>IRRF</th>
+              <th>PIS — Débito Apuração Própria</th>
+              <th>COFINS — Débito Apuração Própria</th>
+              <th>CSLL</th>
+              <th>INSS / Contrib. Prev.</th>
+              <th>Outras retenções</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box">
+        <div class="label">Tributação IBS/CBS</div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>CST / cClassTrib</th>
+              <th>Indicador de Operação</th>
+              <th>Código IBGE Incidência</th>
+              <th>Município Incidência / Sigla UF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>— / —</td>
+              <td>— / — / —</td>
+              <td>—</td>
+              <td>— / —</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="row" style="margin-top:3px">
+          <div class="cell"><span class="label">Exclusões e Reduções da Base de Cálculo</span><span class="small">R$ 0,00</span></div>
+          <div class="cell"><span class="label">Base de Cálculo Após Exclusões e Reduções</span><span class="small">—</span></div>
+          <div class="cell"><span class="label">Red. Alíquota IBS / Red. Alíquota CBS</span><span class="small">— / —</span></div>
+        </div>
+        <div class="row">
+          <div class="cell"><span class="label">Alíq. Efetiva Municipal — IBS</span><span class="small">—</span></div>
+          <div class="cell"><span class="label">Valor Apurado Municipal — IBS</span><span class="small">—</span></div>
+          <div class="cell"><span class="label">Alíq. Efetiva Estadual — IBS</span><span class="small">—</span></div>
+          <div class="cell"><span class="label">Valor Apurado Estadual — IBS</span><span class="small">—</span></div>
+        </div>
+        <div class="row">
+          <div class="cell"><span class="label">Valor Total Apurado — IBS</span><span class="small">—</span></div>
+          <div class="cell"><span class="label">Alíquota — CBS</span><span class="small">—</span></div>
+          <div class="cell"><span class="label">Alíquota Efetiva — CBS</span><span class="small">—</span></div>
+          <div class="cell"><span class="label">Valor Apurado — CBS</span><span class="small">—</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label">Valores da NFS-e</div>
+        <div class="totais quatro">
+          <div class="cell"><span class="label">Valor Total da NFS-e</span><span class="value">R$ 2.021,21</span></div>
+          <div class="cell"><span class="label">Valor da Operação / Serviço</span><span class="value">R$ 2.021,21</span></div>
+          <div class="cell"><span class="label">Desconto Incondicionado</span><span class="value">R$ 0,00</span></div>
+          <div class="cell"><span class="label">Desconto Condicionado</span><span class="value">R$ 0,00</span></div>
+        </div>
+        <div class="row">
+          <div class="cell"><span class="label">Total das Retenções (ISSQN / Federais)</span><span class="small">R$ 0,00</span></div>
+          <div class="cell"><span class="label">Valor Líquido da NFS-e</span><span class="value">R$ 2.021,21</span></div>
+          <div class="cell"><span class="label">Total do IBS/CBS</span><span class="small">R$ 0,00</span></div>
+          <div class="cell"><span class="label">Valor Líquido da NFS-e + IBS/CBS</span><span class="value">R$ 0,00</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="cell" style="flex:2">
+          <div class="label">Informações complementares</div>
+          <div class="small">
+            Totais aproximados dos Tributos cfe. Lei nº 12.741/2012: Federais: -; Estaduais: -; Municipais: -.
+          </div>
+        </div>
+        <div class="cell" style="flex:1;text-align:center">
+          <div class="label">QR Code — Consulta pública</div>
+          <div class="qr"></div>
+          <div class="tiny">Obrigatório no DANFSe nacional</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:6px;border-top:1px solid #111;padding-top:4px">
+        <div class="cell no-border"><div class="label">Data da identificação</div><div class="small">—</div></div>
+        <div class="cell no-border"><div class="label">Identificação e assinatura</div><div class="small">—</div></div>
+        <div class="cell no-border" style="text-align:right">
+          <div class="label">Nº NFS-e / Chave</div>
+          <div class="tiny">26 / 17161092267772069000104000000000002626120029437834</div>
+        </div>
+      </div>
+    </div>
+  </section></main><script>/* Contrato de integração: substitua {{caminho.da.tag}} após mapear o XML para config/exemplos/nfse.json. Valores inseridos devem receber escape HTML. */</script></body></html>
