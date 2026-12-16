@@ -7,3 +7,8 @@
 - Contrato ilustrativo de placeholders e guia de integração.
 
 > Datas de vigência e conformidade fiscal precisam ser verificadas com documentação oficial antes de cada atualização.
+
+## 0.2.0 — 2026-12-16
+
+- Variante colorida para os dez modelos, com opção de alternar entre apresentações.
+- Catálogo atualizado para listar as duas opções.
