@@ -1,0 +1,257 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFC-e 65 · modelos fiscais</title><style>:root{
+    --borda:#111;
+    --cinza:#f3f4f6;
+    --cinza2:#e5e7eb;
+    --azul:#2563eb;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#e5e7eb;
+    color:#111;
+  }
+  .topbar{
+    background:#111827;
+    color:#fff;
+    padding:14px 18px;
+    position:sticky;
+    top:0;
+    z-index:10;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .topbar h1{
+    font-size:18px;
+    margin:0 0 10px;
+  }
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+  }
+  .controls label{font-size:13px;font-weight:bold}
+  select,button{
+    font:inherit;
+    padding:8px 10px;
+    border-radius:6px;
+    border:1px solid #374151;
+  }
+  select{min-width:330px;background:#fff}
+  button{
+    background:#2563eb;
+    color:#fff;
+    border-color:#2563eb;
+    cursor:pointer;
+  }
+  button.secondary{background:#fff;color:#111;border-color:#9ca3af}
+  .hint{
+    margin:10px 0 0;
+    font-size:12px;
+    color:#d1d5db;
+  }
+  #preview{
+    padding:24px 12px 48px;
+    display:flex;
+    justify-content:center;
+  }
+  .model{display:none}
+  .model.active{display:block}
+  .sheet{
+    width:210mm;
+    min-height:297mm;
+    background:#fff;
+    margin:0 auto 28px;
+    padding:8mm;
+    border:1px solid #111;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+    font-size:9px;
+    line-height:1.25;
+  }
+  .sheet.landscape{
+    width:297mm;
+    min-height:210mm;
+  }
+  .sheet.nfce{
+    width:80mm;
+    min-height:auto;
+    padding:5mm;
+  }
+  .doc-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid #111;
+    padding-bottom:4px;
+    margin-bottom:6px;
+    font-weight:bold;
+  }
+  .doc-title .badge{
+    background:#111;
+    color:#fff;
+    padding:2px 6px;
+    border-radius:3px;
+    font-size:9px;
+  }
+  .box{
+    border:1px solid var(--borda);
+    padding:4px;
+    margin-top:4px;
+  }
+  .row{
+    display:flex;
+    gap:4px;
+    margin-top:4px;
+  }
+  .row:first-child{margin-top:0}
+  .cell{
+    border:1px solid var(--borda);
+    padding:3px;
+    min-height:18px;
+    flex:1;
+  }
+  .cell.no-border{border:0;padding:0}
+  .label{
+    font-size:6.8px;
+    font-weight:bold;
+    text-transform:uppercase;
+    color:#333;
+    display:block;
+  }
+  .value{font-size:10px;font-weight:bold}
+  .small{font-size:7px}
+  .tiny{font-size:6px}
+  .barcode{
+    height:32px;
+    border:1px solid #000;
+    background:repeating-linear-gradient(
+      90deg,
+      #000 0 2px,
+      #fff 2px 4px,
+      #000 4px 5px,
+      #fff 5px 8px
+    );
+  }
+  .qr{
+    width:70px;
+    height:70px;
+    margin:0 auto;
+    border:1px solid #000;
+    background:
+      linear-gradient(90deg,#000 25%,#fff 25% 50%,#000 50% 75%,#fff 75%),
+      linear-gradient(#000 25%,#fff 25% 50%,#000 50% 75%,#fff 75%);
+    background-size:14px 14px;
+  }
+  .table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:6.7px;
+    margin-top:3px;
+  }
+  .table th,.table td{
+    border:1px solid #111;
+    padding:2px;
+    vertical-align:top;
+  }
+  .table th{
+    background:var(--cinza);
+    font-size:6px;
+    text-transform:uppercase;
+    text-align:left;
+  }
+  .totais{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:3px;
+    margin-top:3px;
+  }
+  .totais.quatro{grid-template-columns:repeat(4,1fr)}
+  .totais .cell{min-height:28px}
+  .facultativo{
+    color:var(--azul);
+    border:1px dashed var(--azul) !important;
+  }
+  .center{text-align:center}
+  .right{text-align:right}
+  .strong{font-weight:bold}
+  .muted{color:#555}
+  .cupom{
+    font-family:"Courier New", monospace;
+    font-size:9px;
+  }
+  .cupom hr{border:0;border-top:1px dashed #000;margin:4px 0}
+  .cupom .linha{display:flex;justify-content:space-between}
+  .watermark{
+    position:relative;
+  }
+  .watermark::after{
+    content:"EXEMPLO";
+    position:absolute;
+    right:8mm;
+    bottom:8mm;
+    font-size:34px;
+    color:rgba(0,0,0,.06);
+    font-weight:bold;
+    transform:rotate(-18deg);
+    pointer-events:none;
+  }
+  @media print{
+    body{background:#fff}
+    .topbar,.hint{display:none !important}
+    #preview{padding:0}
+    .model{display:none !important}
+    .model.active{display:block !important}
+    .sheet{
+      box-shadow:none;
+      border:0;
+      margin:0 auto;
+      width:auto;
+      min-height:auto;
+    }
+    .sheet.landscape{width:auto}
+    .sheet.nfce{width:80mm}
+    .watermark::after{display:none}
+  }
+</style><style id="pageStyle">@page{size:A4 portrait;margin:6mm;}body{background:#e5e7eb}.sitebar{position:sticky;top:0;z-index:20;background:#111827;color:white;padding:10px 16px;display:flex;gap:16px;align-items:center;font:14px Arial,sans-serif}.sitebar a{color:white}.sitebar button{margin-left:auto}.model{display:block!important}.sheet{margin:18px auto 40px}@media print{.sitebar{display:none!important}.model{display:block!important}}</style></head><body><nav class="sitebar"><a href="../../">← Catálogo</a><strong>NFC-e 65</strong><button type="button" onclick="window.print()">Imprimir / salvar PDF</button></nav><main id="preview"><section class="model active" id="nfce65" data-name="DANFE NFC-e 65 — Nota Fiscal de Consumidor Eletrônica">
+    <div class="sheet nfce cupom watermark">
+      <div class="doc-title">
+        <span>DANFE NFC-e — MODELO 65</span>
+        <span class="badge">CONSUMIDOR</span>
+      </div>
+
+      <div class="center">
+        <div class="strong">EMPRESA EXEMPLO LTDA</div>
+        <div>CNPJ: 00.000.000/0000-00</div>
+        <div>Rua Exemplo, 100 — Cidade/PR</div>
+        <div>DANFE NFC-e — Nota Fiscal de Consumidor Eletrônica</div>
+      </div>
+
+      <hr>
+      <div class="linha"><span>Nº 000.000.001</span><span>Série 001</span></div>
+      <div class="linha"><span>Emissão: 00/00/0000 00:00</span><span>Consumidor: não identificado</span></div>
+      <hr>
+
+      <table class="table" style="font-size:7px">
+        <thead>
+          <tr><th>Cód.</th><th>Descrição</th><th>Qtd</th><th>Un.</th><th>Vlr unit.</th><th>Vlr total</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>001</td><td>Produto Exemplo 1</td><td>1</td><td>UN</td><td>0,00</td><td>0,00</td></tr>
+          <tr><td>002</td><td>Produto Exemplo 2</td><td>1</td><td>UN</td><td>0,00</td><td>0,00</td></tr>
+        </tbody>
+      </table>
+
+      <hr>
+      <div class="linha"><span>Qtd. total de itens</span><span>2</span></div>
+      <div class="linha"><span>Valor total</span><span>R$ 0,00</span></div>
+      <div class="linha"><span>Forma de pagamento</span><span>Dinheiro</span></div>
+      <div class="linha"><span>Valor pago</span><span>R$ 0,00</span></div>
+      <div class="linha"><span>Troco</span><span>R$ 0,00</span></div>
+      <hr>
+      <div class="center">
+        <div class="qr"></div>
+        <div class="tiny">Consulte pela chave de acesso em www.nfce.fazenda.gov.br</div>
+        <div class="tiny">Chave: 0000 0000 0000 0000 0000 1000 0000 0000 0000 2000</div>
+      </div>
+    </div>
+  </section></main><script>/* Contrato de integração: substitua {{caminho.da.tag}} após mapear o XML para config/exemplos/nfce65.json. Valores inseridos devem receber escape HTML. */</script></body></html>
