@@ -1,0 +1,107 @@
+{
+  "mappingVersion": "1.0.0",
+  "document": "NFC-e",
+  "model": "65",
+  "officialStandard": null,
+  "xml": {
+    "root": [
+      "NFe/infNFe",
+      "nfeProc/NFe/infNFe"
+    ],
+    "namespace": "http://www.portalfiscal.inf.br/nfe",
+    "wrapperPolicy": "Para XML autorizado processado, desempacote proc* e preserve o original; este mapa aceita os caminhos indicados."
+  },
+  "productionVersions": null,
+  "groups": null,
+  "printFieldToXml": {
+    "chave": [
+      "NFe/infNFe/@Id",
+      "nfeProc/protNFe/infProt/chNFe"
+    ],
+    "protocolo": [
+      "nfeProc/protNFe/infProt/nProt"
+    ],
+    "numero": [
+      "ide/nNF"
+    ],
+    "serie": [
+      "ide/serie"
+    ],
+    "emissao": [
+      "ide/dhEmi"
+    ],
+    "emitente.nome": [
+      "emit/xNome"
+    ],
+    "emitente.documento": [
+      "emit/CNPJ",
+      "emit/CPF"
+    ],
+    "emitente.endereco": [
+      "emit/enderEmit/*"
+    ],
+    "consumidor.nome": [
+      "dest/xNome"
+    ],
+    "consumidor.documento": [
+      "dest/CNPJ",
+      "dest/CPF"
+    ],
+    "itens[].codigo": [
+      "det[]/prod/cProd"
+    ],
+    "itens[].descricao": [
+      "det[]/prod/xProd"
+    ],
+    "itens[].unidade": [
+      "det[]/prod/uCom"
+    ],
+    "itens[].quantidade": [
+      "det[]/prod/qCom"
+    ],
+    "itens[].valorUnitario": [
+      "det[]/prod/vUnCom"
+    ],
+    "itens[].valor": [
+      "det[]/prod/vProd"
+    ],
+    "itens[].tributos": [
+      "det[]/imposto/*"
+    ],
+    "totais.produtos": [
+      "total/ICMSTot/vProd"
+    ],
+    "totais.documento": [
+      "total/ICMSTot/vNF"
+    ],
+    "pagamentos[]": [
+      "pag/detPag[]/*"
+    ],
+    "troco": [
+      "pag/vTroco"
+    ],
+    "qrCode": [
+      "infNFeSupl/qrCode"
+    ],
+    "adicionais": [
+      "infAdic/infCpl"
+    ]
+  },
+  "officialSources": [
+    {
+      "kind": "leiaute",
+      "url": "https://moc.sped.fazenda.pr.gov.br/NFe_NFCe/Leiaute.html"
+    },
+    {
+      "kind": "documento auxiliar",
+      "url": "https://moc.sped.fazenda.pr.gov.br/NFe_NFCe/DanfeQrCodeNFCe.html"
+    },
+    {
+      "kind": "schemas",
+      "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?AspxAutoDetectCookieSupport=1&tipoConteudo=BMPFMBoln3w%3D"
+    }
+  ],
+  "notes": [],
+  "coverage": "Mapeamento dos campos de impressão usados pelo protótipo; não é cópia integral do XSD.",
+  "outputTagConvention": "Os nomes printFieldToXml são contrato recomendado do projeto, não nomes de elementos oficiais."
+}

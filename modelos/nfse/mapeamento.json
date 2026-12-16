@@ -1,0 +1,81 @@
+{
+  "mappingVersion": "1.0.0",
+  "document": "NFS-e Padrão Nacional",
+  "model": "NFS-e",
+  "officialStandard": null,
+  "xml": {
+    "root": [
+      "NFSe/infNFSe (emitida)",
+      "DPS/infDPS (declaração)"
+    ],
+    "namespace": "http://www.sped.fazenda.gov.br/nfse",
+    "wrapperPolicy": "Para XML autorizado processado, desempacote proc* e preserve o original; este mapa aceita os caminhos indicados."
+  },
+  "productionVersions": [
+    "Produção v1.01 (NT004+NT007) e v1.02 (NT009) são paralelas; selecionar conforme endpoint emissor."
+  ],
+  "groups": null,
+  "printFieldToXml": {
+    "numero": [
+      "infNFSe/nNFSe"
+    ],
+    "chave": [
+      "infNFSe/@Id"
+    ],
+    "emissao": [
+      "infNFSe/DPS/infDPS/dhEmi",
+      "DPS/infDPS/dhEmi"
+    ],
+    "competencia": [
+      "infNFSe/DPS/infDPS/dCompet",
+      "DPS/infDPS/dCompet"
+    ],
+    "prestador": [
+      "DPS/infDPS/prest/*"
+    ],
+    "tomador": [
+      "DPS/infDPS/toma/*"
+    ],
+    "servico.codigo": [
+      "DPS/infDPS/serv/cServ/*"
+    ],
+    "servico.descricao": [
+      "DPS/infDPS/serv/cServ/xDescServ"
+    ],
+    "servico.localPrestacao": [
+      "DPS/infDPS/serv/locPrest/*"
+    ],
+    "valores": [
+      "DPS/infDPS/valores/*"
+    ],
+    "iss": [
+      "DPS/infDPS/valores/trib/tribMun/tribISSQN/*"
+    ],
+    "tributosFederais": [
+      "DPS/infDPS/valores/trib/tribFed/*"
+    ],
+    "ibsCbs": [
+      "DPS/infDPS/IBSCBS/* (dependente da versão ativa)"
+    ],
+    "informacoesComplementares": [
+      "DPS/infDPS/serv/infoCompl/*"
+    ]
+  },
+  "officialSources": [
+    {
+      "kind": "leiaute",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual"
+    },
+    {
+      "kind": "documento auxiliar",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/"
+    },
+    {
+      "kind": "schemas",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual"
+    }
+  ],
+  "notes": [],
+  "coverage": "Mapeamento dos campos de impressão usados pelo protótipo; não é cópia integral do XSD.",
+  "outputTagConvention": "Os nomes printFieldToXml são contrato recomendado do projeto, não nomes de elementos oficiais."
+}

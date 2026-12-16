@@ -1,0 +1,81 @@
+{
+  "mappingVersion": "1.0.0",
+  "document": "MDF-e",
+  "model": "58",
+  "officialStandard": null,
+  "xml": {
+    "root": [
+      "MDFe/infMDFe",
+      "mdfeProc/MDFe/infMDFe"
+    ],
+    "namespace": "http://www.portalfiscal.inf.br/mdfe",
+    "wrapperPolicy": "Para XML autorizado processado, desempacote proc* e preserve o original; este mapa aceita os caminhos indicados."
+  },
+  "productionVersions": null,
+  "groups": null,
+  "printFieldToXml": {
+    "chave": [
+      "MDFe/infMDFe/@Id",
+      "mdfeProc/protMDFe/infProt/chMDFe"
+    ],
+    "numero": [
+      "ide/nMDF"
+    ],
+    "serie": [
+      "ide/serie"
+    ],
+    "emissao": [
+      "ide/dhEmi"
+    ],
+    "emitente": [
+      "emit/*"
+    ],
+    "ufOrigem": [
+      "ide/UFIni"
+    ],
+    "ufDestino": [
+      "ide/UFFim"
+    ],
+    "municipiosCarga": [
+      "ide/infMunCarrega[]/*"
+    ],
+    "percurso": [
+      "ide/infPercurso[]/UFPer"
+    ],
+    "documentosNF-e": [
+      "infDoc/infMunDescarga[]/infNFe[]/chNFe"
+    ],
+    "documentosCT-e": [
+      "infDoc/infMunDescarga[]/infCTe[]/chCTe"
+    ],
+    "totais": [
+      "tot/*"
+    ],
+    "veiculo": [
+      "infModal/rodo/veicTracao/*"
+    ],
+    "condutores": [
+      "infModal/rodo/veicTracao/condutor[]/*"
+    ],
+    "modal": [
+      "infModal/*"
+    ]
+  },
+  "officialSources": [
+    {
+      "kind": "leiaute",
+      "url": "https://moc.sped.fazenda.pr.gov.br/MDFe/Leiaute.html"
+    },
+    {
+      "kind": "documento auxiliar",
+      "url": "https://moc.sped.fazenda.pr.gov.br/MDFe/DAMDFE.html"
+    },
+    {
+      "kind": "schemas",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Mdfe/Documentos"
+    }
+  ],
+  "notes": [],
+  "coverage": "Mapeamento dos campos de impressão usados pelo protótipo; não é cópia integral do XSD.",
+  "outputTagConvention": "Os nomes printFieldToXml são contrato recomendado do projeto, não nomes de elementos oficiais."
+}

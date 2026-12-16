@@ -1,0 +1,73 @@
+{
+  "mappingVersion": "1.0.0",
+  "document": "CF-e-SAT",
+  "model": "59",
+  "officialStandard": null,
+  "xml": {
+    "root": [
+      "CFe/infCFe"
+    ],
+    "namespace": "http://www.fazenda.sp.gov.br/sat",
+    "wrapperPolicy": "Para XML autorizado processado, desempacote proc* e preserve o original; este mapa aceita os caminhos indicados."
+  },
+  "productionVersions": null,
+  "groups": null,
+  "printFieldToXml": {
+    "numero": [
+      "ide/nCFe"
+    ],
+    "serie": [
+      "ide/nserieSAT"
+    ],
+    "emissao": [
+      "ide/dEmi + ide/hEmi"
+    ],
+    "chave": [
+      "infCFe/@Id"
+    ],
+    "emitente": [
+      "emit/*"
+    ],
+    "destinatario": [
+      "dest/*"
+    ],
+    "itens[].numero": [
+      "det[]/@nItem"
+    ],
+    "itens[].produto": [
+      "det[]/prod/*"
+    ],
+    "itens[].tributos": [
+      "det[]/imposto/*"
+    ],
+    "totais": [
+      "total/ICMSTot/*",
+      "total/vCFe"
+    ],
+    "pagamentos[]": [
+      "pgto/MP[]/*"
+    ],
+    "adicionais": [
+      "infAdic/infCpl"
+    ]
+  },
+  "officialSources": [
+    {
+      "kind": "leiaute",
+      "url": "https://portal.fazenda.sp.gov.br/servicos/sat/Downloads/Especificacao_SAT_v_ER_2_29_04%20-%20RETIFICADA.pdf"
+    },
+    {
+      "kind": "documento auxiliar",
+      "url": "https://portal.fazenda.sp.gov.br/servicos/sat/Downloads/Manual_Orientacao_SAT_v_MO_2_19_04.pdf"
+    },
+    {
+      "kind": "schemas",
+      "url": "https://portal.fazenda.sp.gov.br/servicos/sat/Paginas/Downloads.aspx"
+    }
+  ],
+  "notes": [
+    "Especificação paulista do Sistema SAT; confirmar vigência e disponibilidade operacional da UF antes de produção."
+  ],
+  "coverage": "Mapeamento dos campos de impressão usados pelo protótipo; não é cópia integral do XSD.",
+  "outputTagConvention": "Os nomes printFieldToXml são contrato recomendado do projeto, não nomes de elementos oficiais."
+}

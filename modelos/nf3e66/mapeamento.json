@@ -1,0 +1,78 @@
+{
+  "mappingVersion": "1.0.0",
+  "document": "NF3e",
+  "model": "66",
+  "officialStandard": null,
+  "xml": {
+    "root": [
+      "NF3e/infNF3e",
+      "procNF3e/NF3e/infNF3e"
+    ],
+    "namespace": "http://www.portalfiscal.inf.br/nf3e",
+    "wrapperPolicy": "Para XML autorizado processado, desempacote proc* e preserve o original; este mapa aceita os caminhos indicados."
+  },
+  "productionVersions": null,
+  "groups": null,
+  "printFieldToXml": {
+    "chave": [
+      "NF3e/infNF3e/@Id",
+      "procNF3e/protNF3e/infProt/chNF3e"
+    ],
+    "numero": [
+      "ide/nNF"
+    ],
+    "serie": [
+      "ide/serie"
+    ],
+    "emissao": [
+      "ide/dhEmi"
+    ],
+    "emitente": [
+      "emit/*"
+    ],
+    "destinatario": [
+      "dest/*"
+    ],
+    "acessante": [
+      "acessante/*"
+    ],
+    "medidores": [
+      "med[]/*"
+    ],
+    "compensacao": [
+      "gComp/*"
+    ],
+    "itens[].produto": [
+      "det[]/prod/*"
+    ],
+    "itens[].impostos": [
+      "det[]/imposto/*"
+    ],
+    "totais": [
+      "total/*"
+    ],
+    "fatura": [
+      "gFat/*"
+    ],
+    "informacoes": [
+      "infAdic/*"
+    ]
+  },
+  "officialSources": [
+    {
+      "kind": "leiaute",
+      "url": "https://moc.sped.fazenda.pr.gov.br/NF3e/Leiaute.html"
+    },
+    {
+      "kind": "documento auxiliar",
+      "url": "https://moc.sped.fazenda.pr.gov.br/NF3e/DANF3E.html"
+    },
+    {
+      "kind": "schemas",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NF3e/Documentos"
+    }
+  ],
+  "notes": [],
+  "coverage": "Mapeamento dos campos de impressão usados pelo protótipo; não é cópia integral do XSD.",
+  "outputTagConvention": "Os nomes printFieldToXml são contrato recomendado do projeto, não nomes de elementos oficiais."
+}

@@ -23,6 +23,10 @@ Acesse o site publicado pelo GitHub Pages (após a ativação nas configuraçõe
 
 Acesse a versão colorida pelo botão na página de cada modelo ou pelo caminho `modelos/<id>/colorido/`.
 
+## Mapeamentos XML oficiais
+
+Cada documento agora tem `modelos/<id>/mapeamento.json`, com caminhos das tags XML usados pelo layout, raízes aceitas, links oficiais de leiaute, documento auxiliar e schemas. Veja [índice de mapeamentos](./mapeamentos/README.md). A NFCom 62 tem mapeamento próprio de DANFE-COM, separado do DANFE da NF-e.
+
 ## Integração
 
 Este projeto contém **protótipos de impressão**, não um conversor fiscal de XML em PDF. O sistema consumidor deve validar e interpretar o XML, mapear os dados para as tags documentadas, preencher o HTML e gerar o PDF usando navegador/headless Chromium ou mecanismo equivalente.

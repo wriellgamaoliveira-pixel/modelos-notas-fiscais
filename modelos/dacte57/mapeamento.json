@@ -1,0 +1,92 @@
+{
+  "mappingVersion": "1.0.0",
+  "document": "CT-e",
+  "model": "57",
+  "officialStandard": null,
+  "xml": {
+    "root": [
+      "CTe/infCte",
+      "cteProc/CTe/infCte"
+    ],
+    "namespace": "http://www.portalfiscal.inf.br/cte",
+    "wrapperPolicy": "Para XML autorizado processado, desempacote proc* e preserve o original; este mapa aceita os caminhos indicados."
+  },
+  "productionVersions": null,
+  "groups": null,
+  "printFieldToXml": {
+    "chave": [
+      "CTe/infCte/@Id",
+      "cteProc/protCTe/infProt/chCTe"
+    ],
+    "numero": [
+      "ide/nCT"
+    ],
+    "serie": [
+      "ide/serie"
+    ],
+    "emissao": [
+      "ide/dhEmi"
+    ],
+    "emitente": [
+      "emit/*"
+    ],
+    "remetente": [
+      "rem/*"
+    ],
+    "destinatario": [
+      "dest/*"
+    ],
+    "expedidor": [
+      "exped/*"
+    ],
+    "recebedor": [
+      "receb/*"
+    ],
+    "tomador": [
+      "ide/toma3/*",
+      "ide/toma4/*"
+    ],
+    "valorPrestacao": [
+      "vPrest/vTPrest"
+    ],
+    "valorReceber": [
+      "vPrest/vRec"
+    ],
+    "componentes[]": [
+      "vPrest/Comp[]/*"
+    ],
+    "carga": [
+      "infCte/infCTeNorm/infCarga/*"
+    ],
+    "documentosVinculados": [
+      "infCte/infCTeNorm/infDoc/*"
+    ],
+    "modal": [
+      "infCte/infCTeNorm/infModal/*"
+    ],
+    "icms": [
+      "imp/ICMS/*"
+    ],
+    "observacoes": [
+      "compl/xObs",
+      "compl/ObsFisco[]/xTexto"
+    ]
+  },
+  "officialSources": [
+    {
+      "kind": "leiaute",
+      "url": "https://moc.sped.fazenda.pr.gov.br/CTe/Leiaute.html"
+    },
+    {
+      "kind": "documento auxiliar",
+      "url": "https://moc.sped.fazenda.pr.gov.br/CTe/DACTE.html"
+    },
+    {
+      "kind": "schemas",
+      "url": "https://www.cte.fazenda.gov.br/PORTAL/listaConteudo.aspx?tipoConteudo=0xlG1bdBass%3D"
+    }
+  ],
+  "notes": [],
+  "coverage": "Mapeamento dos campos de impressão usados pelo protótipo; não é cópia integral do XSD.",
+  "outputTagConvention": "Os nomes printFieldToXml são contrato recomendado do projeto, não nomes de elementos oficiais."
+}

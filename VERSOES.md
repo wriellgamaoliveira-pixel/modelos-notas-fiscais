@@ -12,3 +12,8 @@
 
 - Variante colorida para os dez modelos, com opção de alternar entre apresentações.
 - Catálogo atualizado para listar as duas opções.
+
+## 0.3.0 — 2026-12-16
+
+- Mapeamentos de impressão por modelo com caminhos XML e referências oficiais.
+- NFCom 62 explicitamente separada com DANFE-COM e tags do assinante/fatura.

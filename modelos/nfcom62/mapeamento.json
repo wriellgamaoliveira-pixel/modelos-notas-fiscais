@@ -1,0 +1,192 @@
+{
+  "mappingVersion": "1.0.0",
+  "document": "NFCom",
+  "model": "62",
+  "officialStandard": null,
+  "xml": {
+    "root": [
+      "NFCom/infNFCom",
+      "procNFCom/NFCom/infNFCom"
+    ],
+    "namespace": "http://www.portalfiscal.inf.br/nfcom",
+    "wrapperPolicy": "Para XML autorizado processado, desempacote proc* e preserve o original; este mapa aceita os caminhos indicados."
+  },
+  "productionVersions": null,
+  "groups": null,
+  "printFieldToXml": {
+    "chave": [
+      "NFCom/infNFCom/@Id",
+      "procNFCom/protNFCom/infProt/chNFCom"
+    ],
+    "protocolo": [
+      "procNFCom/protNFCom/infProt/nProt",
+      "procNFCom/protNFCom/infProt/dhRecbto"
+    ],
+    "numero": [
+      "ide/nNF"
+    ],
+    "serie": [
+      "ide/serie"
+    ],
+    "emissao": [
+      "ide/dhEmi"
+    ],
+    "emitente.nome": [
+      "emit/xNome"
+    ],
+    "emitente.cnpj": [
+      "emit/CNPJ"
+    ],
+    "emitente.ie": [
+      "emit/IE"
+    ],
+    "emitente.endereco": [
+      "emit/enderEmit/*"
+    ],
+    "destinatario.nome": [
+      "dest/xNome"
+    ],
+    "destinatario.identificacao": [
+      "dest/CNPJ",
+      "dest/CPF",
+      "dest/idOutros"
+    ],
+    "destinatario.endereco": [
+      "dest/enderDest/*"
+    ],
+    "assinante.codigo": [
+      "assinante/iCodAssinante"
+    ],
+    "assinante.tipo": [
+      "assinante/tpAssinante"
+    ],
+    "assinante.tipoServico": [
+      "assinante/tpServUtil"
+    ],
+    "assinante.telefonePrincipal": [
+      "assinante/NroTermPrinc"
+    ],
+    "assinante.telefonesAdicionais": [
+      "assinante/NroTermAdic[]"
+    ],
+    "itens[].numero": [
+      "det[]/@nItem"
+    ],
+    "itens[].codigo": [
+      "det[]/prod/cProd"
+    ],
+    "itens[].descricao": [
+      "det[]/prod/xProd"
+    ],
+    "itens[].classificacao": [
+      "det[]/prod/cClass"
+    ],
+    "itens[].unidade": [
+      "det[]/prod/uMed"
+    ],
+    "itens[].quantidade": [
+      "det[]/prod/qFaturada"
+    ],
+    "itens[].valorUnitario": [
+      "det[]/prod/vItem"
+    ],
+    "itens[].valor": [
+      "det[]/prod/vProd"
+    ],
+    "itens[].icmsBase": [
+      "det[]/imposto/ICMS**/vBC"
+    ],
+    "itens[].icmsAliquota": [
+      "det[]/imposto/ICMS**/pICMS + pFCP"
+    ],
+    "itens[].icmsValor": [
+      "det[]/imposto/ICMS**/vICMS + vFCP"
+    ],
+    "itens[].pis": [
+      "det[]/imposto/PIS/vPIS"
+    ],
+    "itens[].cofins": [
+      "det[]/imposto/COFINS/vCOFINS"
+    ],
+    "itens[].fust": [
+      "det[]/imposto/FUST/vFUST"
+    ],
+    "itens[].funttel": [
+      "det[]/imposto/FUNTTEL/vFUNTTEL"
+    ],
+    "itens[].ibsCbs": [
+      "det[]/imposto/IBSCBS/* (condicional ao CST/CRT e XSD)"
+    ],
+    "totais.produtos": [
+      "total/vProd"
+    ],
+    "totais.icmsBase": [
+      "total/ICMSTot/vBC"
+    ],
+    "totais.icms": [
+      "total/ICMSTot/vICMS + vFCP"
+    ],
+    "totais.pis": [
+      "total/vPIS"
+    ],
+    "totais.cofins": [
+      "total/vCOFINS"
+    ],
+    "totais.fust": [
+      "total/vFUST"
+    ],
+    "totais.funttel": [
+      "total/vFUNTTEL"
+    ],
+    "totais.documento": [
+      "total/vNF"
+    ],
+    "totais.documentoComTributosRTC": [
+      "total/vTotDFe"
+    ],
+    "fatura.competencia": [
+      "gFat/CompetFat"
+    ],
+    "fatura.vencimento": [
+      "gFat/dVencFat"
+    ],
+    "fatura.valor": [
+      "gFat/vFat"
+    ],
+    "mensagemFiscal": [
+      "infAdic/infAdFisco"
+    ],
+    "mensagemContribuinte": [
+      "infAdic/infCpl"
+    ],
+    "qrCode": [
+      "infNFComSupl/qrCodNFCom"
+    ]
+  },
+  "officialSources": [
+    {
+      "kind": "leiaute",
+      "url": "https://moc.sped.fazenda.pr.gov.br/NFCom/Leiaute.html"
+    },
+    {
+      "kind": "documento auxiliar",
+      "url": "https://moc.sped.fazenda.pr.gov.br/NFCom/DANFECOM.html"
+    },
+    {
+      "kind": "schemas",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM/ConsultaSchema"
+    },
+    {
+      "kind": "portal",
+      "url": "https://dfe-portal.svrs.rs.gov.br/NFCOM"
+    }
+  ],
+  "notes": [
+    "DANFE-COM é o auxiliar correto do modelo 62; não usar layout DANFE/NF-e.",
+    "O MOC Anexo II determina emitir emitente, destinatário/assinante, identificação/protocolo/consulta/QR, itens e tributos.",
+    "prod/indDevolucao deve ser sinalizada como Devolução; classificações cClass negativas podem exigir valor negativo na impressão.",
+    "FUST/FUNTTEL e IBS/CBS dependem de presença/grupo e regras vigentes."
+  ],
+  "coverage": "Mapeamento dos campos de impressão usados pelo protótipo; não é cópia integral do XSD.",
+  "outputTagConvention": "Os nomes printFieldToXml são contrato recomendado do projeto, não nomes de elementos oficiais."
+}

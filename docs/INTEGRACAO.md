@@ -41,6 +41,14 @@ As rotas abaixo são **convenções de mapeamento deste projeto**, independentes
 
 Veja um exemplo completo em [tags.json](../config/tags.json) e um payload por tipo na pasta [config/exemplos](../config/exemplos/).
 
+## Mapeamentos oficiais por modelo
+
+Consulte `modelos/<id>/mapeamento.json` para os caminhos XML usados em cada impressão. O arquivo separa os nomes de saída do projeto dos nomes oficiais das tags XML. A lista abrange os campos de impressão dos protótipos; o XSD oficial da versão/ambiente continua sendo a referência para todos os elementos, tipos, ocorrências, domínios e regras de validação.
+
+A NF-e 55 e a NFC-e 65 compartilham o XML base, mas têm documentos auxiliares e regras de impressão diferentes. CT-e, MDF-e, NFS-e, NF3e, NFCom e CF-e-SAT têm raízes e grupos próprios. Para NFCom modelo 62, use exclusivamente o mapa e o auxiliar DANFE-COM correspondentes, incluindo assinante e dados de fatura.
+
+Veja o [índice dos mapeamentos](../mapeamentos/README.md) e os links oficiais em cada JSON.
+
 ## Consumo via URL
 
 O modelo fica em `modelos/<id>/index.html`. Em uma aplicação, baixe o arquivo bruto do branch `main` ou do site Pages. Fixe uma referência de commit/tag em produção para evitar que atualizações de layout alterem sua impressão sem revisão.
