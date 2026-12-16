@@ -1,0 +1,289 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NF-e 55 · Paisagem · modelos fiscais</title><style>:root{
+    --borda:#111;
+    --cinza:#f3f4f6;
+    --cinza2:#e5e7eb;
+    --azul:#2563eb;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#e5e7eb;
+    color:#111;
+  }
+  .topbar{
+    background:#111827;
+    color:#fff;
+    padding:14px 18px;
+    position:sticky;
+    top:0;
+    z-index:10;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .topbar h1{
+    font-size:18px;
+    margin:0 0 10px;
+  }
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+  }
+  .controls label{font-size:13px;font-weight:bold}
+  select,button{
+    font:inherit;
+    padding:8px 10px;
+    border-radius:6px;
+    border:1px solid #374151;
+  }
+  select{min-width:330px;background:#fff}
+  button{
+    background:#2563eb;
+    color:#fff;
+    border-color:#2563eb;
+    cursor:pointer;
+  }
+  button.secondary{background:#fff;color:#111;border-color:#9ca3af}
+  .hint{
+    margin:10px 0 0;
+    font-size:12px;
+    color:#d1d5db;
+  }
+  #preview{
+    padding:24px 12px 48px;
+    display:flex;
+    justify-content:center;
+  }
+  .model{display:none}
+  .model.active{display:block}
+  .sheet{
+    width:210mm;
+    min-height:297mm;
+    background:#fff;
+    margin:0 auto 28px;
+    padding:8mm;
+    border:1px solid #111;
+    box-shadow:0 8px 30px rgba(0,0,0,.25);
+    font-size:9px;
+    line-height:1.25;
+  }
+  .sheet.landscape{
+    width:297mm;
+    min-height:210mm;
+  }
+  .sheet.nfce{
+    width:80mm;
+    min-height:auto;
+    padding:5mm;
+  }
+  .doc-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid #111;
+    padding-bottom:4px;
+    margin-bottom:6px;
+    font-weight:bold;
+  }
+  .doc-title .badge{
+    background:#111;
+    color:#fff;
+    padding:2px 6px;
+    border-radius:3px;
+    font-size:9px;
+  }
+  .box{
+    border:1px solid var(--borda);
+    padding:4px;
+    margin-top:4px;
+  }
+  .row{
+    display:flex;
+    gap:4px;
+    margin-top:4px;
+  }
+  .row:first-child{margin-top:0}
+  .cell{
+    border:1px solid var(--borda);
+    padding:3px;
+    min-height:18px;
+    flex:1;
+  }
+  .cell.no-border{border:0;padding:0}
+  .label{
+    font-size:6.8px;
+    font-weight:bold;
+    text-transform:uppercase;
+    color:#333;
+    display:block;
+  }
+  .value{font-size:10px;font-weight:bold}
+  .small{font-size:7px}
+  .tiny{font-size:6px}
+  .barcode{
+    height:32px;
+    border:1px solid #000;
+    background:repeating-linear-gradient(
+      90deg,
+      #000 0 2px,
+      #fff 2px 4px,
+      #000 4px 5px,
+      #fff 5px 8px
+    );
+  }
+  .qr{
+    width:70px;
+    height:70px;
+    margin:0 auto;
+    border:1px solid #000;
+    background:
+      linear-gradient(90deg,#000 25%,#fff 25% 50%,#000 50% 75%,#fff 75%),
+      linear-gradient(#000 25%,#fff 25% 50%,#000 50% 75%,#fff 75%);
+    background-size:14px 14px;
+  }
+  .table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:6.7px;
+    margin-top:3px;
+  }
+  .table th,.table td{
+    border:1px solid #111;
+    padding:2px;
+    vertical-align:top;
+  }
+  .table th{
+    background:var(--cinza);
+    font-size:6px;
+    text-transform:uppercase;
+    text-align:left;
+  }
+  .totais{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:3px;
+    margin-top:3px;
+  }
+  .totais.quatro{grid-template-columns:repeat(4,1fr)}
+  .totais .cell{min-height:28px}
+  .facultativo{
+    color:var(--azul);
+    border:1px dashed var(--azul) !important;
+  }
+  .center{text-align:center}
+  .right{text-align:right}
+  .strong{font-weight:bold}
+  .muted{color:#555}
+  .cupom{
+    font-family:"Courier New", monospace;
+    font-size:9px;
+  }
+  .cupom hr{border:0;border-top:1px dashed #000;margin:4px 0}
+  .cupom .linha{display:flex;justify-content:space-between}
+  .watermark{
+    position:relative;
+  }
+  .watermark::after{
+    content:"EXEMPLO";
+    position:absolute;
+    right:8mm;
+    bottom:8mm;
+    font-size:34px;
+    color:rgba(0,0,0,.06);
+    font-weight:bold;
+    transform:rotate(-18deg);
+    pointer-events:none;
+  }
+  @media print{
+    body{background:#fff}
+    .topbar,.hint{display:none !important}
+    #preview{padding:0}
+    .model{display:none !important}
+    .model.active{display:block !important}
+    .sheet{
+      box-shadow:none;
+      border:0;
+      margin:0 auto;
+      width:auto;
+      min-height:auto;
+    }
+    .sheet.landscape{width:auto}
+    .sheet.nfce{width:80mm}
+    .watermark::after{display:none}
+  }
+</style><style id="pageStyle">@page{size:A4 landscape;margin:6mm;}body{background:#e5e7eb}.sitebar{position:sticky;top:0;z-index:20;background:#111827;color:white;padding:10px 16px;display:flex;gap:16px;align-items:center;font:14px Arial,sans-serif}.sitebar a{color:white}.sitebar button{margin-left:auto}.model{display:block!important}.sheet{margin:18px auto 40px}@media print{.sitebar{display:none!important}.model{display:block!important}}</style></head><body><nav class="sitebar"><a href="../../">← Catálogo</a><strong>NF-e 55 · Paisagem</strong><button type="button" onclick="window.print()">Imprimir / salvar PDF</button></nav><main id="preview"><section class="model active" id="danfe55-paisagem" data-name="DANFE 55 — NF-e (paisagem)">
+    <div class="sheet landscape watermark">
+      <div class="doc-title">
+        <span>DANFE 55 — NF-e — MODELO 55 — ORIENTAÇÃO PAISAGEM</span>
+        <span class="badge">ALTERNATIVO</span>
+      </div>
+
+      <div class="row">
+        <div class="cell" style="flex:2">
+          <div class="label">Emitente</div>
+          <div class="value">EMPRESA EXEMPLO LTDA</div>
+          <div class="small">Rua Exemplo, 100 — Cidade/PR — CEP 00000-000 — CRT 3</div>
+        </div>
+        <div class="cell" style="flex:1;text-align:center">
+          <div class="label">DANFE</div>
+          <div class="small">Documento Auxiliar da Nota Fiscal Eletrônica</div>
+          <div class="value">Nº 000.000.001 — Série 001</div>
+        </div>
+        <div class="cell" style="flex:1.5">
+          <div class="barcode"></div>
+          <div class="label">Chave de acesso</div>
+          <div class="tiny">0000 0000 0000 0000 0000 1000 0000 0000 0000 2000</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="cell" style="flex:2">
+          <div class="label">Destinatário / remetente</div>
+          <div class="small">Cliente Exemplo S/A — CNPJ 11.111.111/0001-11<br>Av. Cliente, 200 — Centro — Cidade/PR — CEP 11111-111</div>
+        </div>
+        <div class="cell">
+          <div class="label">Natureza da operação</div>
+          <div class="small">VENDA DE MERCADORIA</div>
+        </div>
+        <div class="cell">
+          <div class="label">Data de emissão</div>
+          <div class="small">00/00/0000</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label">Total do IBS / CBS / IS</div>
+        <div class="totais quatro">
+          <div class="cell"><span class="label">Valor da CBS</span><span class="value">0,00</span></div>
+          <div class="cell"><span class="label">Valor do IBS UF</span><span class="value">0,00</span></div>
+          <div class="cell"><span class="label">Valor do IBS Município</span><span class="value">0,00</span></div>
+          <div class="cell"><span class="label">Valor do Imposto Seletivo</span><span class="value">0,00</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="label">Dados dos produtos / serviços</div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Descrição</th><th>CST/CFOP</th><th>Qtd/un.</th><th>Vlr unit.</th><th>Vlr total</th>
+              <th>Base IBS/CBS</th><th>Alíq. IBS UF</th><th>Vlr IBS UF</th><th>Alíq. IBS Mun.</th><th>Vlr IBS Mun.</th>
+              <th>Alíq. CBS</th><th>Vlr CBS</th><th>Vlr IS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Produto Exemplo 1</td><td>CST 000 / CFOP 0000</td><td>1,000 UN</td><td>0,00</td><td>0,00</td>
+              <td>0,00</td><td>0,00%</td><td>0,00</td><td>0,00%</td><td>0,00</td><td>0,00%</td><td>0,00</td><td>0,00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row">
+        <div class="cell" style="flex:2"><div class="label">Dados adicionais</div><div class="small">Modelo alternativo em paisagem.</div></div>
+        <div class="cell" style="flex:1;text-align:center"><div class="label">QR Code</div><div class="qr"></div></div>
+      </div>
+    </div>
+  </section></main><script>/* Contrato de integração: substitua {{caminho.da.tag}} após mapear o XML para config/exemplos/danfe55-paisagem.json. Valores inseridos devem receber escape HTML. */</script></body></html>
