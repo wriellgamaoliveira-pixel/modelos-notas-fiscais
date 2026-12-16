@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "description": "Contrato ilustrativo do projeto; não representa nomes oficiais de elementos XML.",
+  "escapeHtmlRequired": true,
+  "missingValue": "empty-string",
+  "documents": [
+    {
+      "id": "danfe55-reforma",
+      "name": "DANFE 55 — NF-e (Reforma Tributária, retrato)",
+      "modelPath": "modelos/danfe55-reforma/index.html",
+      "configPath": "config/exemplos/danfe55-reforma.json",
+      "tags": [
+        "documento.numero",
+        "documento.serie",
+        "documento.dataEmissao",
+        "documento.chaveAcesso",
+        "emitente.razaoSocial",
+        "emitente.cnpj",
+        "destinatario.nome",
+        "itens[].descricao",
+        "totais.documento",
+        "adicionais.informacoes"
+      ],
+      "notes": "Ajuste o mapeamento aos campos disponíveis no XML e ao manual oficial do documento."
+    },
+    {
+      "id": "danfe55-classico",
+      "name": "DANFE 55 — NF-e (layout clássico, retrato)",
+      "modelPath": "modelos/danfe55-classico/index.html",
+      "configPath": "config/exemplos/danfe55-classico.json",
+      "tags": [
+        "documento.numero",
+        "documento.serie",
+        "documento.dataEmissao",
+        "documento.chaveAcesso",
+        "emitente.razaoSocial",
+        "emitente.cnpj",
+        "destinatario.nome",
+        "itens[].descricao",
+        "totais.documento",
+        "adicionais.informacoes"
+      ],
+      "notes": "Ajuste o mapeamento aos campos disponíveis no XML e ao manual oficial do documento."
+    },
+    {
+      "id": "danfe55-paisagem",
+      "name": "DANFE 55 — NF-e (paisagem)",
+      "modelPath": "modelos/danfe55-paisagem/index.html",
+      "configPath": "config/exemplos/danfe55-paisagem.json",
+      "tags": [
+        "documento.numero",
+        "documento.serie",
+        "documento.dataEmissao",
+        "documento.chaveAcesso",
+        "emitente.razaoSocial",
+        "emitente.cnpj",
+        "destinatario.nome",
+        "itens[].descricao",
+        "totais.documento",
+        "adicionais.informacoes"
+      ],
+      "notes": "Ajuste o mapeamento aos campos disponíveis no XML e ao manual oficial do documento."
+    },
+    {
+      "id": "nfce65",
+      "name": "DANFE NFC-e 65 — Nota Fiscal de Consumidor Eletrônica",
+      "modelPath": "modelos/nfce65/index.html",
+      "configPath": "config/exemplos/nfce65.json",
+      "tags": [
+        "documento.numero",
+        "documento.serie",
+        "documento.dataEmissao",
+        "documento.chaveAcesso",
+        "emitente.razaoSocial",
+        "emitente.cnpj",
+        "destinatario.nome",
+        "itens[].descricao",
+        "totais.documento",
+        "adicionais.informacoes"
+      ],
+      "notes": "Ajuste o mapeamento aos campos disponíveis no XML e ao manual oficial do documento."
+    },
+    {
+      "id": "dacte57",
+      "name": "DACTE 57 — CT-e (Conhecimento de Transporte Eletrônico)",
+      "modelPath": "modelos/dacte57/index.html",
+      "configPath": "config/exemplos/dacte57.json",
+      "tags": [
+        "documento.numero",
+        "documento.serie",
+        "documento.dataEmissao",
+        "documento.chaveAcesso",
+        "emitente.razaoSocial",
+        "emitente.cnpj",
+        "destinatario.nome",
+        "itens[].descricao",
+        "totais.documento",
+        "adicionais.informacoes"
+      ],
+      "notes": "Ajuste o mapeamento aos campos disponíveis no XML e ao manual oficial do documento."
+    },
+    {
+      "id": "damdfe58",
+      "name": "DAMDFE 58 — MDF-e (Manifesto de Documentos Fiscais Eletrônicos)",
+      "modelPath": "modelos/damdfe58/index.html",
+      "configPath": "config/exemplos/damdfe58.json",
+      "tags": [
+        "documento.numero",
+        "documento.serie",
+        "documento.dataEmissao",
+        "documento.chaveAcesso",
+        "emitente.razaoSocial",
+        "emitente.cnpj",
+        "destinatario.nome",
+        "itens[].descricao",
+        "totais.documento",
+        "adicionais.informacoes"
+      ],
+      "notes": "Ajuste o mapeamento aos campos disponíveis no XML e ao manual oficial do documento."
+    },
+    {
+      "id": "nfse",
+      "name": "NFS-e — DANFSe v2.0 Padrão Nacional (sua nota de exemplo)",
+      "modelPath": "modelos/nfse/index.html",
+      "configPath": "config/exemplos/nfse.json",
+      "tags": [
+        "documento.numero",
+        "documento.serie",
+        "documento.dataEmissao",
+        "documento.chaveAcesso",
+        "emitente.razaoSocial",
+        "emitente.cnpj",
+        "destinatario.nome",
+        "itens[].descricao",
+        "totais.documento",
+        "adicionais.informacoes"
+      ],
+      "notes": "Ajuste o mapeamento aos campos disponíveis no XML e ao manual oficial do documento."
+    },
+    {
+      "id": "nf3e66",
+      "name": "NF3e 66 — Nota Fiscal de Energia Elétrica Eletrônica",
+      "modelPath": "modelos/nf3e66/index.html",
+      "configPath": "config/exemplos/nf3e66.json",
+      "tags": [
+        "documento.numero",
+        "documento.serie",
+        "documento.dataEmissao",
+        "documento.chaveAcesso",
+        "emitente.razaoSocial",
+        "emitente.cnpj",
+        "destinatario.nome",
+        "itens[].descricao",
+        "totais.documento",
+        "adicionais.informacoes"
+      ],
+      "notes": "Ajuste o mapeamento aos campos disponíveis no XML e ao manual oficial do documento."
+    },
+    {
+      "id": "nfcom62",
+      "name": "NFCom 62 — Nota Fiscal Fatura de Serviços de Comunicação Eletrônica",
+      "modelPath": "modelos/nfcom62/index.html",
+      "configPath": "config/exemplos/nfcom62.json",
+      "tags": [
+        "documento.numero",
+        "documento.serie",
+        "documento.dataEmissao",
+        "documento.chaveAcesso",
+        "emitente.razaoSocial",
+        "emitente.cnpj",
+        "destinatario.nome",
+        "itens[].descricao",
+        "totais.documento",
+        "adicionais.informacoes"
+      ],
+      "notes": "Ajuste o mapeamento aos campos disponíveis no XML e ao manual oficial do documento."
+    },
+    {
+      "id": "cfe59",
+      "name": "CF-e SAT 59 — Cupom Fiscal Eletrônico",
+      "modelPath": "modelos/cfe59/index.html",
+      "configPath": "config/exemplos/cfe59.json",
+      "tags": [
+        "documento.numero",
+        "documento.serie",
+        "documento.dataEmissao",
+        "documento.chaveAcesso",
+        "emitente.razaoSocial",
+        "emitente.cnpj",
+        "destinatario.nome",
+        "itens[].descricao",
+        "totais.documento",
+        "adicionais.informacoes"
+      ],
+      "notes": "Ajuste o mapeamento aos campos disponíveis no XML e ao manual oficial do documento."
+    }
+  ]
+}
